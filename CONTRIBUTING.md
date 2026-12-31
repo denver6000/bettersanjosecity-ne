@@ -28,7 +28,7 @@ source.
 npm run check   # icon, text, colour and format checks, typecheck, tests, production build
 ```
 
-CI runs only the format check, typecheck and build on every pull request, so run this one yourself. `npm run format` fixes formatting.
+CI runs only the format check, typecheck, build and a check for leaked keys on every pull request, so run this one yourself. `npm run format` fixes formatting.
 
 - Branch from `main` and keep each pull request to one change.
 - Write commit messages in the imperative: "Add barangay hotlines", not "Added hotlines".
