@@ -25,17 +25,17 @@ source.
 ## Before you open a pull request
 
 ```bash
-npm run check   # format check, typecheck, and production build
+npm run check   # icon, text, colour and format checks, typecheck, tests, production build
 ```
 
-CI runs the same command on every pull request. `npm run format` fixes formatting.
+CI runs only the format check, typecheck and build on every pull request, so run this one yourself. `npm run format` fixes formatting.
 
 - Branch from `main` and keep each pull request to one change.
 - Write commit messages in the imperative: "Add barangay hotlines", not "Added hotlines".
 - If you change what visitors see, include a screenshot at desktop and phone width.
 - This site is a static export (`output: 'export'`). Server features such as API routes, Server
   Actions or `cookies()` won't work in production. The only server code is
-  `public/api/weather-station.php`.
+  the three PHP files in `public/api/`.
 - This project uses Next.js 16, which differs from older versions. Check
   `node_modules/next/dist/docs/` before relying on an API you remember.
 

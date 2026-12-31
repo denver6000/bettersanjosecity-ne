@@ -1,7 +1,7 @@
 # Dependencies
 node_modules/
 
-# Next.js build output (deploy `out/` by uploading it, never by committing it)
+# Next.js build output (Hostinger builds `out/` itself from `main`; never commit or upload it)
 .next/
 out/
 next-env.d.ts
