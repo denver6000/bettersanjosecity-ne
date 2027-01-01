@@ -45,14 +45,14 @@ cp .env.example .env   # then fill in KCLOUD_API_KEY (ask a maintainer)
 npm run dev            # http://localhost:3000
 ```
 
-| Script              | What it does                                          |
-| ------------------- | ----------------------------------------------------- |
-| `npm run dev`       | Dev server with hot reload, plus PHP for `/api/*.php` |
-| `npm run build`     | Static export to `out/` (this is what you deploy)     |
-| `npm run preview`   | Serve `out/` with PHP to check the production build   |
-| `npm run typecheck` | TypeScript check                                      |
-| `npm run format`    | Format everything with Prettier                       |
-| `npm run check`     | Format check + typecheck + build (what CI runs)       |
+| Script              | What it does                                                                     |
+| ------------------- | -------------------------------------------------------------------------------- |
+| `npm run dev`       | Dev server with hot reload, plus PHP for `/api/*.php`                            |
+| `npm run build`     | Static export to `out/` (Hostinger runs this itself)                             |
+| `npm run preview`   | Serve `out/` with PHP to check the production build                              |
+| `npm run typecheck` | TypeScript check                                                                 |
+| `npm run format`    | Format everything with Prettier                                                  |
+| `npm run check`     | Icon, text, colour and format checks, typecheck, tests, build: more than CI runs |
 
 `npm run dev` and `npm run preview` need PHP on your PATH for the live weather station.
 Without PHP, the site still runs and the weather card falls back to the Open-Meteo forecast.
@@ -69,7 +69,7 @@ it loads.
 browser -> /api/weather-station.php -> api.kloudtechsea.com (x-kloudtrack-key)
 ```
 
-- `public/api/weather-station.php` is the only server-side code. It keeps
+- `public/api/weather-station.php` keeps
   `KCLOUD_API_KEY` out of the browser and caches KloudTrack's response for 60 seconds, so
   the shared 20 requests/minute limit is never hit however many people visit. If KloudTrack
   is down, it serves the last good reading marked `stale`.
@@ -129,7 +129,7 @@ a directory index. `/services` redirects to `/services/`.
 | `src/styles/`            | Design tokens (`tokens.css`), shared styles, then `site.css` and per-page sheets                                                                                                                          |
 | `public/`                | Logo and icons, OG banner, manifest, service worker, offline page, `.htaccess`                                                                                                                            |
 | `src/lib/`               | Station feed, PSIC search, tax estimator logic, number formatting                                                                                                                                         |
-| `public/api/`            | `weather-station.php`, the only server-side code                                                                                                                                                          |
+| `public/api/`            | The only server-side code: `weather-station.php`, `scholarship-stats.php`, `scholar-lookup.php`                                                                                                           |
 | `scripts/`               | `dev.mjs` (Next + PHP together), `psic-to-json.py` (PSIC workbook to JSON), `build-icons.mjs` (`npm run icons` after adding a Phosphor icon; regenerating needs `python -m pip install fonttools brotli`) |
 | `sources/`               | Original documents (PSA workbook, Treasurer printouts). Git-ignored: kept locally, never committed or deployed                                                                                            |
 | `design/`                | Previous logos (bluefied seal, SJC v1), not deployed                                                                                                                                                      |
@@ -152,17 +152,17 @@ Source documents (PDF printouts, Excel workbooks) are never committed or deploye
 ignores `sources/` and every `.pdf`, `.xlsx`, `.xls` and `.csv`. Commit only the data derived
 from them, under `src/data/`.
 
-Edit the JSON in `src/data/`, then rebuild and re-upload.
+Edit the JSON in `src/data/`, open a pull request and merge it to `main`: Hostinger builds and publishes it. Never upload `out/` by hand.
 
-| Data              | File                       | Rendered by                      |
-| ----------------- | -------------------------- | -------------------------------- |
-| News / advisories | `news.json`                | `NewsList` (homepage + `/news/`) |
-| Service directory | `services.json`            | `ServiceSearch` (hero search)    |
-| Officials         | `officials.json`           | not yet wired                    |
-| Demographics      | `demographics.json`        | not yet wired                    |
-| Budget            | `fiscal_transparency.json` | not yet wired                    |
-| Ordinances        | `ordinances.json`          | not yet wired                    |
-| Resolutions       | `resolutions.json`         | not yet wired                    |
+| Data              | File                       | Rendered by                                      |
+| ----------------- | -------------------------- | ------------------------------------------------ |
+| News / advisories | `news.json`                | `NewsList` (homepage + `/news/`)                 |
+| Service directory | `services.json`            | `ServiceSearch` (hero search)                    |
+| Officials         | `officials.json`           | `/government/`, homepage leadership, site search |
+| Demographics      | `demographics.json`        | not yet wired                                    |
+| Budget            | `fiscal_transparency.json` | not yet wired                                    |
+| Ordinances        | `ordinances.json`          | not yet wired                                    |
+| Resolutions       | `resolutions.json`         | not yet wired                                    |
 
 ### Business taxes and fees (`/business-taxes/`)
 
